@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="나만의 영어 단어 학습 성향을 분석하고 최적의 학습법을 찾아보세요! VocaCoach">
+  <title>VocaCoach - 맞춤형 영어 단어 학습 솔루션</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Decorative background elements -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- App Shell -->
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo" id="logo-btn">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Voca<span>Coach</span></span>
+      </div>
+      <div class="header-actions">
+        <span class="badge badge-version">v1.0.0</span>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+
+      <!-- 1. Intro Section -->
+      <section id="intro-section" class="app-section active">
+        <div class="hero-container">
+          <h1 class="hero-title">
+            단어 암기도 <br class="mobile-only">
+            <span class="gradient-text">전략이 필요합니다</span>
+          </h1>
+          <p class="hero-subtitle">
+            나의 영어 단어 학습 성향을 진단하고, 뇌 과학과 인지 심리학에 기반한 <br class="desktop-only">
+            1:1 맞춤형 보카 트레이닝 가이드를 받아보세요.
+          </p>
+          <div class="hero-cta">
+            <button id="start-quiz-btn" class="btn btn-primary btn-lg">
+              <span>학습 성향 진단 시작하기</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Style Previews Grid -->
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon icon-mem">📝</div>
+            <h3 class="feature-title">암기형 (Memorizer)</h3>
+            <p class="feature-desc">체계적인 플래시카드와 반복 회독을 통해 정확하고 빠른 어휘 확장을 추구합니다.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon icon-ctx">🌐</div>
+            <h3 class="feature-title">문맥형 (Contextualizer)</h3>
+            <p class="feature-desc">실제 기사, 책, 미드 등의 맥락을 통해 자연스러운 연어와 뉘앙스를 학습합니다.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon icon-mix">🧩</div>
+            <h3 class="feature-title">혼합형 (Hybrid)</h3>
+            <p class="feature-desc">암기와 문맥의 장점을 조화롭게 결합하여 효율과 응용력을 동시에 잡습니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Quiz Section -->
+      <section id="quiz-section" class="app-section">
+        <div class="quiz-container card-panel">
+          <div class="quiz-header">
+            <div class="quiz-progress-info">
+              <span class="quiz-step-badge">STEP <span id="current-question-num">1</span>/6</span>
+              <span class="quiz-category-badge" id="quiz-category">성향 분석 중...</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="quiz-progress-bar" style="width: 16.66%;"></div>
+            </div>
+          </div>
+          <div class="quiz-body">
+            <h2 class="question-text" id="question-title">단어를 공부할 때 가장 편안하게 느끼는 방식은 무엇인가요?</h2>
+            <div class="options-container">
+              <button class="option-btn" data-type="mem" id="option-a">
+                <span class="option-letter">A</span>
+                <span class="option-content" id="option-a-text">단어장이나 플래시카드를 이용해 단어와 뜻을 빠르게 암기한다.</span>
+              </button>
+              <button class="option-btn" data-type="ctx" id="option-b">
+                <span class="option-letter">B</span>
+                <span class="option-content" id="option-b-text">예문이나 원서를 읽으며 문장 속에서 단어의 의미를 파악한다.</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Result Section -->
+      <section id="result-section" class="app-section">
+        <div class="result-container">
+          <div class="result-header-card card-panel">
+            <div class="result-badge-container">
+              <div class="result-icon-glow" id="result-icon-glow"></div>
+              <div class="result-icon" id="result-icon">🧩</div>
+            </div>
+            <p class="result-subtitle">당신의 단어 학습 성향은</p>
+            <h2 class="result-title gradient-text" id="result-title-text">혼합형 (Hybrid)</h2>
+            <p class="result-brief" id="result-brief-text">암기력과 맥락 활용력의 균형이 뛰어나며, 상황에 맞춰 유연한 학습이 가능합니다.</p>
+          </div>
+
+          <!-- Score Breakdown Gauge -->
+          <div class="score-breakdown-card card-panel">
+            <h3 class="panel-title">성향 세부 분포</h3>
+            <div class="gauge-tracks">
+              <div class="track-label">
+                <span>암기 지향성 (Memorizing)</span>
+                <span id="mem-percentage">50%</span>
+              </div>
+              <div class="gauge-track-container">
+                <div class="gauge-track-fill fill-mem" id="mem-gauge-fill" style="width: 50%;"></div>
+              </div>
+              <div class="track-label">
+                <span>문맥 지향성 (Contextualizing)</span>
+                <span id="ctx-percentage">50%</span>
+              </div>
+              <div class="gauge-track-container">
+                <div class="gauge-track-fill fill-ctx" id="ctx-gauge-fill" style="width: 50%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="result-actions">
+            <button id="view-recommendation-btn" class="btn btn-primary">
+              <span>맞춤형 추천 학습법 보기</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <button id="restart-quiz-btn" class="btn btn-secondary">
+              <span>진단 다시 하기</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Recommendation Section -->
+      <section id="recommendation-section" class="app-section">
+        <div class="recommendation-container">
+          <div class="card-panel recommend-intro-card">
+            <h2 class="section-heading gradient-text" id="recommendation-title">💡 맞춤형 추천 학습법</h2>
+            <div class="recommend-description" id="recommend-desc-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div class="recommend-grid">
+            <div class="card-panel study-strategy-card">
+              <h3 class="panel-title">📚 핵심 학습 로드맵</h3>
+              <ul class="strategy-list" id="strategy-list">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+            <div class="card-panel study-tools-card">
+              <h3 class="panel-title">🛠️ 추천 학습 도구 & 팁</h3>
+              <ul class="tool-list" id="tool-list">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+          </div>
+
+          <div class="recommendation-cta">
+            <button id="go-to-study-btn" class="btn btn-primary btn-lg">
+              <span>추천 학습법으로 예시 단어 공부하기</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Example Vocabulary Learning Section -->
+      <section id="study-section" class="app-section">
+        <div class="study-dashboard-layout">
+          <!-- Left Sidebar: Word List -->
+          <div class="card-panel word-list-panel">
+            <div class="panel-header-action">
+              <h3 class="panel-title">단어 목록</h3>
+              <span class="study-progress-text"><span id="words-learned-count">0</span> / 3 완료</span>
+            </div>
+            <div class="word-items" id="word-items-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Right: Study Board -->
+          <div class="study-board-panel">
+            <!-- Mode Switcher Tabs -->
+            <div class="mode-tabs-container">
+              <button class="mode-tab active" id="tab-mem" data-mode="mem">
+                <span class="tab-icon">📝</span>
+                <span class="tab-label">암기형 모드 <small>(카드 플립 & 테스트)</small></span>
+              </button>
+              <button class="mode-tab" id="tab-ctx" data-mode="ctx">
+                <span class="tab-icon">🌐</span>
+                <span class="tab-label">문맥형 모드 <small>(문장 분석 & 연습)</small></span>
+              </button>
+            </div>
+
+            <!-- Dashboard Stage -->
+            <div class="card-panel study-stage-card">
+              <!-- Style Alert Badge matching current recommendation -->
+              <div class="recommend-hint-badge" id="recommend-hint-badge">
+                🎉 당신에게 추천하는 학습 모드입니다!
+              </div>
+
+              <!-- Content Area (Active Word) -->
+              <div class="study-word-header">
+                <div class="word-meta">
+                  <span class="word-part-badge" id="target-word-part">동사</span>
+                  <span class="word-phonetics" id="target-word-phonetics">/prəʊˈkræstɪneɪt/</span>
+                </div>
+                <h2 class="target-word-spelling" id="target-word-title">Procrastinate</h2>
+              </div>
+
+              <!-- View 1: Memorizer Mode -->
+              <div id="view-mode-mem" class="study-view active">
+                <div class="flashcard-container">
+                  <div class="flashcard" id="flashcard">
+                    <!-- Front -->
+                    <div class="flashcard-face flashcard-front">
+                      <div class="flashcard-brand">VocaCoach Flashcard</div>
+                      <div class="flashcard-word" id="fc-word">Procrastinate</div>
+                      <div class="flashcard-hint">클릭하여 카드 뒤집기</div>
+                    </div>
+                    <!-- Back -->
+                    <div class="flashcard-face flashcard-back">
+                      <div class="flashcard-meaning" id="fc-meaning">미루다, 미루고 안 하다</div>
+                      <div class="flashcard-details">
+                        <p><strong>주요 어원:</strong> pro (앞으로) + crastinus (내일의) = 내일로 미루다</p>
+                        <p><strong>동의어:</strong> delay, postpone, defer</p>
+                      </div>
+                      <div class="flashcard-hint">클릭하여 다시 뒤집기</div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="study-controls">
+                  <button id="fc-know-btn" class="btn btn-emerald btn-glow">
+                    <span>암기 완료! (체크)</span>
+                  </button>
+                  <button id="fc-flip-btn" class="btn btn-secondary">
+                    <span>카드 뒤집기</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- View 2: Contextualizer Mode -->
+              <div id="view-mode-ctx" class="study-view">
+                <div class="context-container">
+                  <div class="context-sentence-card">
+                    <p class="context-sentence-label">✏️ 예시 문장 속에서 단어 익히기</p>
+                    <p class="context-sentence-en" id="ctx-sentence-en">
+                      People often <span class="highlight-word">procrastinate</span> when faced with complex or boring tasks.
+                    </p>
+                    <p class="context-sentence-ko" id="ctx-sentence-ko">
+                      사람들은 종종 복잡하거나 지루한 작업에 직면했을 때 일을 미룬다.
+                    </p>
+                  </div>
+
+                  <div class="collocation-card">
+                    <p class="collo-title">🔗 자주 함께 쓰이는 짝꿍 단어 (연어)</p>
+                    <div class="collo-tags" id="collo-tags-container">
+                      <span class="collo-tag">procrastinate on homework (숙제를 미루다)</span>
+                      <span class="collo-tag">tend to procrastinate (미루는 경향이 있다)</span>
+                    </div>
+                  </div>
+
+                  <!-- Dynamic interactive blank filling -->
+                  <div class="interactive-blank-card">
+                    <p class="blank-desc">✏️ 문맥 채우기 퀴즈: 아래 문장의 빈칸에 알맞은 단어 형태를 적어보세요.</p>
+                    <p class="blank-sentence" id="blank-sentence-text">
+                      "I decided not to ________ (미루다) any longer and started my project immediately."
+                    </p>
+                    <div class="blank-input-group">
+                      <input type="text" id="blank-answer-input" placeholder="스펠링을 입력하세요" autocomplete="off">
+                      <button id="blank-check-btn" class="btn btn-primary">확인</button>
+                    </div>
+                    <p id="blank-feedback" class="blank-feedback-msg"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Next / Prev Controls -->
+            <div class="study-navigation">
+              <button id="prev-word-btn" class="btn btn-secondary">
+                <svg class="btn-icon rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <span>이전 단어</span>
+              </button>
+              <button id="next-word-btn" class="btn btn-secondary">
+                <span>다음 단어</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Completion Section -->
+      <section id="completion-section" class="app-section">
+        <div class="completion-container card-panel">
+          <div class="completion-icon-glow"></div>
+          <div class="completion-icon">🏆</div>
+          <p class="completion-subtitle">CONGRATULATIONS</p>
+          <h2 class="completion-title gradient-text">학습을 완료했습니다!</h2>
+          <p class="completion-message">
+            축하합니다! 학습을 완료했습니다.<br>
+            당신의 학습 유형에 맞는 학습 방법을 꾸준히 실천해 보세요.
+          </p>
+          <div class="completion-actions">
+            <button id="reset-to-intro-btn" class="btn btn-primary btn-lg">
+              <span>다시 진단하기</span>
+              <svg class="btn-icon rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 VocaCoach Project. All rights reserved.</p>
+      <p class="footer-sub">대학 기말 프로젝트 - 영어 단어 학습 성향 맞춤 진단 시스템</p>
+    </footer>
+  </div>
+
+  <!-- JavaScript Link -->
+  <script src="app.js"></script>
+</body>
+</html>
